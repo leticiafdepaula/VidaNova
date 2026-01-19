@@ -1,10 +1,10 @@
 package dobackaofront.controller;
 
 import dobackaofront.model.*;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BancoDeDados {
     private  String usuario;
@@ -64,13 +64,36 @@ public class BancoDeDados {
             if (linhasAfetadas > 0) {
                 System.out.println("Medico foi atualizado com sucesso!");
             } else {
-                System.out.println("Nnheum Medico foi encontrado com ID informado!");
+                System.out.println("Nenhum Medico foi encontrado com ID informado!");
             }
-
         } catch(SQLException e) {
             System.out.println("Aconteceu um erro ao tentar atualizar o medico no banco de dados");
             e.printStackTrace();
         }
+    }
+
+    public List<Medico> pesquisarTodosMedico(Connection conexao) {
+        List<Medico> medicos = new ArrayList<>();
+        String sql = "select id, nome, crm from medico";
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Medico medico = new Medico();
+                medico.setId(rs.getInt("id"));
+                medico.setNome(rs.getString("Nome"));
+                medico.setCrm(rs.getString("crm"));
+                medicos.add(medico);
+            }
+            rs.close();
+            stmt.close();
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar os cadastros dos medico!");
+            e.printStackTrace();
+        }
+        return medicos;
     }
 
     public void adicionar(Paciente paciente, Connection conexao) {

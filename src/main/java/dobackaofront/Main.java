@@ -5,6 +5,7 @@ import dobackaofront.model.Medico;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws SQLException {
@@ -12,13 +13,13 @@ public class Main {
 
         Connection conexao = b.conectar();
 
-        Medico medico = new Medico("Gabriel Andrade","1015");
-
-        medico.setId(5);
-        b.atualizar(medico, conexao);
-        //b.adicionar(medico, conexao);
-
+        List<Medico> medicos = b.pesquisarTodosMedico(conexao);
         b.desconectar(conexao);
+
+        for (int i=0; i< medicos.size(); i++) {
+            Medico m = medicos.get(i);
+            System.out.println(m.getNome() + ","+ m.getCrm()+"," + m.getId());
+        }
 
     }
 }

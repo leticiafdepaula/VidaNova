@@ -96,6 +96,48 @@ public class BancoDeDados {
         return medicos;
     }
 
+    public void deletarMedico(int id, Connection conexao) {
+        String sql = "delete from medico where id = ?";
+
+        try {
+            PreparedStatement stmt =  conexao.prepareStatement(sql);
+            stmt.setInt(1, id);
+
+            int linhasAfetadas = stmt.executeUpdate();
+
+            if (linhasAfetadas > 0) {
+                System.out.println("Medico foi deletado com sucesso!");
+            } else {
+                System.out.println(" Nenhum medico encontrado com ID fornecido");
+            }
+            stmt.close();
+        } catch (SQLException e) {
+            System.out.println("Não foi possivel deletarMedico pelo ID");
+            e.printStackTrace();
+        }
+    }
+
+    public void deletarMedico(String crm, Connection conexao) {
+        String sql = "delete from medico where crm = ?";
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setString(1, crm);
+
+            int linhasAfetadas = stmt.executeUpdate();
+
+            if (linhasAfetadas > 0) {
+                System.out.println("Medico foi deletado com sucesso!");
+            } else {
+                System.out.println(" Nenhum medico encontrado com crm fornecido");
+            }
+            stmt.close();
+        } catch (SQLException e) {
+            System.out.println("Não foi possivel deletarMedico pelo crm");
+            e.printStackTrace();
+        }
+    }
+
     public void adicionar(Paciente paciente, Connection conexao) {
 
     }

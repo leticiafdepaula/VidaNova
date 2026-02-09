@@ -56,4 +56,13 @@ public class Medico {
         Atendimento atendimento = new Atendimento(medico_id, paciente_id, data);
         atendimentos.add(atendimento);
     }
+
+    @Override
+    public String toString() {
+        return "Medico{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", crm='" + crm + '\'' +
+                '}';
+    }
 }

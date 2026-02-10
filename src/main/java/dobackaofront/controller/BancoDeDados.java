@@ -158,14 +158,33 @@ public class BancoDeDados {
             stmt.close();
 
 
-        }catch (SQLException e) {
+        } catch (SQLException e) {
             System.out.println("Erro ao pesquisar o medico pelo CRM: " + e.getMessage());
             e.printStackTrace();
         }
         return medico;
     }
 
-    public void adicionar(Paciente paciente, Connection conexao) {
+    public void adicionar(Paciente paciente, Endereco endereco, Telefone telefone, Connection conexao) {
+        String sql = "insert into paciente(nome,cpf) values(?,?)";
+        try {
+            PreparedStatement stmtPaciente = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+            stmtPaciente.setString(1, paciente.getNome());
+            stmtPaciente.setString(2, paciente.getCpf());
+
+            stmtPaciente.executeUpdate();
+
+            ResultSet rsPaciente = stmtPaciente.getGeneratedKeys();
+            int pacienteID = 0;
+            if (rsPaciente.next()) {
+                pacienteID = rsPaciente.getInt(1);
+            }
+            rsPaciente.close();
+            stmtPaciente.close();
+
+        } catch (SQLException e) {
+            System.out.println("Não foi possivel inserir o paciente no banco de dados!");
+        }
 
     }
     public void adicionar(Endereco endereco, Connection conexao) {
